@@ -1,0 +1,841 @@
+/* ============================================================
+   SISTEMA DE DESIGN — VARIÁVEIS CSS (Módulo 02)
+   Todas as cores, fontes e espaçamentos definidos aqui.
+   Trocar o tema = alterar este bloco.
+   ============================================================ */
+:root {
+  /* Paleta principal */
+  --color-bg:        #0f1117;
+  --color-surface:   #1a1d27;
+  --color-surface-2: #22263a;
+  --color-border:    #2e3350;
+  --color-text:      #e2e8f0;
+  --color-text-muted:#94a3b8;
+  --color-primary:   #6366f1;   /* indigo */
+  --color-primary-h: #4f46e5;
+  --color-primary-glow: rgba(99, 102, 241, 0.25);
+
+  /* Acentos para cards de projetos */
+  --accent-1: #6366f1;
+  --accent-2: #06b6d4;
+  --accent-3: #10b981;
+
+  /* Tipografia */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-code: 'Fira Code', monospace;
+  --size-xs:   0.75rem;
+  --size-sm:   0.875rem;
+  --size-base: 1rem;
+  --size-lg:   1.125rem;
+  --size-xl:   1.25rem;
+  --size-2xl:  1.5rem;
+  --size-3xl:  1.875rem;
+  --size-4xl:  2.25rem;
+  --size-5xl:  3rem;
+
+  /* Espaçamento */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --max-width: 1100px;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --header-h: 4rem;
+
+  /* Transições */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.5);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,.6);
+}
+
+/* ============================================================
+   DARK MODE NATIVO (Módulo 07 — Pesquisa)
+   prefers-color-scheme: light sobrescreve as variáveis raiz
+   para quem usa tema claro no sistema.
+   ============================================================ */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg:        #f8fafc;
+    --color-surface:   #ffffff;
+    --color-surface-2: #f1f5f9;
+    --color-border:    #e2e8f0;
+    --color-text:      #0f172a;
+    --color-text-muted:#64748b;
+    --color-primary:   #4f46e5;
+    --color-primary-h: #4338ca;
+    --color-primary-glow: rgba(79, 70, 229, 0.15);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.1);
+    --shadow-md: 0 4px 16px rgba(0,0,0,.12);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,.15);
+  }
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Scroll Snap no eixo Y (Módulo 08 — Pesquisa) */
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+  font-size: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100dvh;
+  /* Evita scroll horizontal em mobile */
+  overflow-x: hidden;
+}
+
+img, picture, video, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+ul, ol { list-style: none; }
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover { color: var(--color-primary-h); }
+
+/* ============================================================
+   ACESSIBILIDADE — Skip link & Focus visual (Módulo 10)
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* :focus-visible só mostra anel de foco para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+:focus:not(:focus-visible) { outline: none; }
+
+/* ============================================================
+   LAYOUT UTILITÁRIOS
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+/* Scroll Snap — cada seção ancora na tela (Módulo 08) */
+.scroll-section {
+  scroll-snap-align: start;
+  padding-block: var(--space-24);
+}
+
+/* ============================================================
+   ANIMAÇÕES DE ENTRADA (Módulo 05)
+   Elementos começam invisíveis; JS adiciona .is-visible
+   ============================================================ */
+.animate-fade-up,
+.animate-fade-in,
+.animate-fade-left,
+.animate-fade-right {
+  opacity: 0;
+  transition:
+    opacity var(--transition-slow),
+    transform var(--transition-slow);
+  transition-delay: var(--delay, 0s);
+}
+
+.animate-fade-up    { transform: translateY(32px); }
+.animate-fade-in    { transform: scale(0.95); }
+.animate-fade-left  { transform: translateX(-32px); }
+.animate-fade-right { transform: translateX(32px); }
+
+.animate-fade-up.is-visible,
+.animate-fade-in.is-visible,
+.animate-fade-left.is-visible,
+.animate-fade-right.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respeita preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-fade-left,
+  .animate-fade-right {
+    transition: opacity var(--transition-base);
+    transform: none;
+  }
+}
+
+/* ============================================================
+   BOTÕES — Microinterações de hover/focus (Módulo 05)
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--size-base);
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition:
+    background-color var(--transition-fast),
+    color            var(--transition-fast),
+    border-color     var(--transition-fast),
+    box-shadow       var(--transition-fast),
+    transform        var(--transition-fast);
+  text-decoration: none;
+}
+.btn:hover  { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-h);
+  box-shadow: 0 0 20px var(--color-primary-glow);
+  color: #fff;
+}
+
+.btn-outline {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: transparent;
+}
+.btn-outline:hover {
+  background-color: var(--color-primary-glow);
+  color: var(--color-primary);
+}
+
+.btn-sm {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--size-sm);
+}
+
+.btn-block { width: 100%; }
+
+/* ============================================================
+   HEADER — STICKY (Módulo 08 — Pesquisa)
+   ============================================================ */
+.site-header {
+  position: sticky;       /* Fixa no topo ao rolar */
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background-color: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  transition: box-shadow var(--transition-base);
+}
+
+.header-inner {
+  display: flex;            /* Flexbox: alinha logo + nav lado a lado */
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  font-size: var(--size-lg);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+.logo:hover { opacity: 0.8; color: var(--color-text); }
+
+.logo-symbol {
+  font-family: var(--font-code);
+  color: var(--color-primary);
+  font-size: var(--size-xl);
+}
+
+/* Navegação desktop — Flexbox (Módulo 03) */
+.nav-menu {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.nav-link {
+  font-size: var(--size-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+  padding-block: var(--space-1);
+  position: relative;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+/* Sublinhado animado no hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: width var(--transition-base);
+}
+.nav-link:hover       { color: var(--color-primary); }
+.nav-link:hover::after { width: 100%; }
+
+/* Hamburger — só aparece em mobile */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-2);
+}
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+.hamburger { position: relative; }
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+.hamburger::before { top: -7px; }
+.hamburger::after  { top:  7px; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: calc(100dvh - var(--header-h));
+  display: flex;
+  align-items: center;
+  background: radial-gradient(
+    ellipse 80% 60% at 60% 40%,
+    var(--color-primary-glow) 0%,
+    transparent 70%
+  );
+}
+
+.hero-inner {
+  display: grid;                          /* Grid principal (Módulo 03) */
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.hero-eyebrow {
+  font-size: var(--size-lg);
+  margin-bottom: var(--space-4);
+}
+
+.hero-title {
+  font-size: clamp(var(--size-3xl), 5vw, var(--size-5xl));
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: var(--space-6);
+}
+
+.highlight {
+  color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: var(--size-lg);
+  color: var(--color-text-muted);
+  max-width: 44ch;
+  margin-bottom: var(--space-8);
+}
+
+.hero-actions {
+  display: flex;      /* Flexbox: botões lado a lado (Módulo 03) */
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* Cartão de código */
+.code-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  /* Animação flutuante contínua */
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.code-card-dots {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+}
+.code-card-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-border);
+}
+.code-card-dots span:nth-child(1) { background-color: #ff5f57; }
+.code-card-dots span:nth-child(2) { background-color: #febc2e; }
+.code-card-dots span:nth-child(3) { background-color: #28c840; }
+
+.code-snippet {
+  padding: var(--space-6);
+  font-family: var(--font-code);
+  font-size: var(--size-sm);
+  line-height: 1.8;
+  overflow-x: auto;
+}
+
+.c-key  { color: #c792ea; }
+.c-str  { color: #c3e88d; }
+.c-bool { color: #f78c6c; }
+
+/* ============================================================
+   SEÇÃO — cabeçalhos
+   ============================================================ */
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-16);
+}
+
+.section-title {
+  font-size: clamp(var(--size-2xl), 4vw, var(--size-4xl));
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+  position: relative;
+  display: inline-block;
+}
+/* Sublinhado decorativo */
+.section-title::after {
+  content: '';
+  display: block;
+  margin: var(--space-3) auto 0;
+  width: 48px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), var(--accent-2));
+  border-radius: 2px;
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--size-lg);
+  margin-top: var(--space-4);
+}
+
+/* ============================================================
+   SOBRE — Grid híbrido (Módulo 03)
+   ============================================================ */
+.sobre { background-color: var(--color-surface); }
+
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;   /* Grid para posicionamento */
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.sobre-photo {
+  margin: 0;
+}
+.sobre-photo img {
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--color-primary);
+  box-shadow: 0 0 32px var(--color-primary-glow);
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  /* Fallback visual quando não há imagem */
+  background-color: var(--color-surface-2);
+  min-height: 200px;
+}
+
+.sobre-content p {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+  font-size: var(--size-lg);
+}
+.sobre-content strong { color: var(--color-text); }
+
+.sobre-facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+.sobre-facts li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+}
+.fact-icon { font-size: var(--size-xl); }
+
+/* ============================================================
+   HABILIDADES — Grid (Módulo 03)
+   ============================================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-6);
+}
+
+.skill-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  transition:
+    transform        var(--transition-base),
+    border-color     var(--transition-base),
+    box-shadow       var(--transition-base);
+  cursor: default;
+}
+/* Hover microinteração (Módulo 05) */
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-primary);
+  box-shadow: 0 8px 24px var(--color-primary-glow);
+}
+
+.skill-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-4);
+}
+.skill-name {
+  font-size: var(--size-base);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+.skill-desc {
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+}
+
+/* ============================================================
+   PROJETOS — Grid (Módulo 03)
+   ============================================================ */
+.projetos { background-color: var(--color-surface); }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-8);
+}
+
+.project-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition:
+    transform    var(--transition-base),
+    box-shadow   var(--transition-base),
+    border-color var(--transition-base);
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+
+.project-thumb { margin: 0; }
+
+.project-placeholder {
+  height: 160px;
+  background-color: var(--bg, var(--color-primary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  opacity: 0.85;
+}
+
+.project-info {
+  padding: var(--space-6);
+}
+.project-title {
+  font-size: var(--size-xl);
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+.project-desc {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  margin-bottom: var(--space-4);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+.tag {
+  font-size: var(--size-xs);
+  font-weight: 600;
+  font-family: var(--font-code);
+  padding: var(--space-1) var(--space-3);
+  background-color: var(--color-primary-glow);
+  color: var(--color-primary);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-primary);
+}
+
+.project-links {
+  display: flex;   /* Flexbox: botões alinhados (Módulo 03) */
+  gap: var(--space-3);
+}
+
+/* ============================================================
+   CONTATO — Grid (Módulo 03)
+   ============================================================ */
+.contato-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-16);
+  align-items: start;
+}
+
+/* Formulário — gerado e refinado com IA (Módulo 06) */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-label {
+  font-size: var(--size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.form-input {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--size-base);
+  padding: var(--space-3) var(--space-4);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow   var(--transition-fast);
+  width: 100%;
+}
+.form-input::placeholder { color: var(--color-text-muted); }
+.form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-glow);
+  outline: none;
+}
+.form-input[aria-invalid="true"] {
+  border-color: #f87171;
+  box-shadow: 0 0 0 3px rgba(248,113,113,.2);
+}
+
+.form-textarea { resize: vertical; min-height: 120px; }
+
+.form-error {
+  font-size: var(--size-sm);
+  color: #f87171;
+  min-height: 1.2em;
+}
+
+/* Info lateral de contato */
+.contact-info {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+}
+
+.contact-info-title {
+  font-size: var(--size-lg);
+  font-weight: 700;
+  margin-bottom: var(--space-6);
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--size-base);
+}
+.contact-icon { font-size: var(--size-xl); }
+
+/* ============================================================
+   FOOTER — Flexbox (Módulo 03)
+   ============================================================ */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-8);
+  background-color: var(--color-surface);
+}
+
+.footer-inner {
+  display: flex;          /* Flexbox: texto e link lado a lado */
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.footer-copy {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.back-to-top {
+  font-size: var(--size-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  transition: transform var(--transition-fast);
+  display: inline-block;
+}
+.back-to-top:hover { transform: translateY(-3px); }
+
+/* ============================================================
+   RESPONSIVIDADE — Mobile-first (Módulo 04)
+   ============================================================ */
+
+/* Tablet — ≤ 900px */
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;  /* Empilha hero em coluna única */
+    text-align: center;
+  }
+  .hero-actions { justify-content: center; }
+  .hero-subtitle { margin-inline: auto; }
+  .hero-visual { order: -1; }   /* Código sobe para cima */
+  .code-card { max-width: 420px; margin-inline: auto; }
+
+  .sobre-grid {
+    grid-template-columns: 1fr; /* Empilha sobre em coluna única */
+    text-align: center;
+  }
+  .sobre-photo { max-width: 240px; margin-inline: auto; }
+  .sobre-facts { align-items: center; }
+
+  .contato-grid {
+    grid-template-columns: 1fr; /* Empilha contato em coluna única */
+  }
+}
+
+/* Mobile — ≤ 640px */
+@media (max-width: 640px) {
+  :root {
+    --space-24: 4rem;
+    --space-16: 2.5rem;
+  }
+
+  /* Menu hambúrguer aparece */
+  .nav-toggle { display: block; }
+
+  .nav-menu {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-4) 0;
+    /* Oculto por padrão */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-base);
+  }
+  .nav-menu.is-open { max-height: 300px; }
+
+  .nav-link {
+    display: block;
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--size-base);
+  }
+  .nav-link::after { display: none; }
+
+  .projects-grid { grid-template-columns: 1fr; }
+  .skills-grid   { grid-template-columns: repeat(2, 1fr); }
+
+  .hero-actions { flex-direction: column; }
+  .btn { width: 100%; }
+
+  .footer-inner { flex-direction: column; text-align: center; }
+}
